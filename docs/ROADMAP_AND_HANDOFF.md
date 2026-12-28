@@ -24,7 +24,7 @@ GitHub Namespace: `https://github.com/codexversailles`
 | **1** | `file-dedup-minhash-lab` | **Clean** (SHA-256 + MinHash LSH / Ensemble + SpotSigs fact-anchor template guard) | **Completed** | [`file-dedup-minhash-lab`](https://github.com/codexversailles/file-dedup-minhash-lab) (`fafed3d`) | `100.00%` accuracy (`3,500/3,500` pairs, `0.00%` template FP, `1,500/1,500` overlap); `0 MB` weights |
 | **2** | `doc-context-tax-debugger` | **Prep & Shared Tokenizer** (Rust-safe cleaners + `4,096`-vocab `uint16` byte-level BPE) | **Completed** | [`doc-context-tax-debugger`](https://github.com/codexversailles/doc-context-tax-debugger) (`cf46de0`) | `21 passed`; `90.5%` Enron token reduction; exports `vocab.json` (`181 KB`) + `merges.txt` (`52 KB`) |
 | **3a** | `local-hybrid-file-search` *(Baseline)* | Pretrained reference (`nomic-embed-text-v1.5-Q` INT8 ONNX + SQLite FTS5 + `sqlite-vec` + RRF) | **Completed** | [`local-hybrid-file-search`](https://github.com/codexversailles/local-hybrid-file-search) (`922c791`) | `12 passed`; `1.000` Hybrid R@5, `1.86 ms` gated `p50` (`123.6x` warm speedup), `564 KB` `256d int8` DB |
-| **3b** | **`scratch-hybrid-file-search`** *(Current)* | **Find (Zero Weights)** (`bm25s` + FTS5 + `128d` SVD/LSA + scratch `2`-layer `192d` InfoNCE Bi-Encoder) | **Code & Tests Done — Eval Queued** | [`scratch-hybrid-file-search`](https://github.com/codexversailles/scratch-hybrid-file-search) | `7/7` offline tests passing; ONNX FP32/INT8 + `.safetensors` parity verified; `2,311` training pairs cached; full CPU benchmark pending |
+| **3b** | **`scratch-hybrid-file-search`** *(Completed)* | **Find (Zero Weights)** (`bm25s` + FTS5 + `128d` SVD/LSA + scratch `2`-layer `192d` InfoNCE Bi-Encoder) | **Completed & Benchmarked** | [`scratch-hybrid-file-search`](https://github.com/codexversailles/scratch-hybrid-file-search) | `7 passed`; `1.000` SVD Cascaded R@5 (`1.12 ms`, `440 KB` DB); `0.967` Bi-Enc Cascaded R@5 (`1.52 ms`, `3.72 MB` INT8 ONNX); `6.52e-8` ONNX parity |
 | **4a** | `constrained-doc-router` *(Baseline)* | Pretrained VLM/LLM reference (`Qwen3.5-0.8B/2B` + Outlines + XGrammar + GBNF) | **Local Baseline Only** | Local reference | `19 passed`; `100%` GBNF schema, `75%` null-date, `5.34 s` `0.8B` / `81.2%` `2B` mixed |
 | **4b** | `tiny-doc-router-scratch` | **Sort (Zero Weights)** (Word+Char TF-IDF + scratch `4`-layer layout Encoder + regex ISO dates + temp scaling + CSV dry-run) | **Next Stage** | Not started | Reuses `route_plan.schema.json`, OS safety guards, date anchors, `golden_routes.jsonl` |
 | **5** | `mini-file-action-lm` | **Command Brain (Zero Weights)** (`~5M–6.5M` scratch RoPE/RMSNorm/SwiGLU Decoder + byte-walk JSON FSM logit mask) | **Upcoming** | Not started | Narrow NL-to-JSON tool router (`search_files`, `propose_move`, `flag_dups`, `ask_user`, `cannot_answer`) |
@@ -34,12 +34,13 @@ GitHub Namespace: `https://github.com/codexversailles`
 
 ## 3. Following Stages to Tackle (In Order)
 
-### Stage 3b Finish — Complete `scratch-hybrid-file-search` Benchmark & Charts
-1. Run `eval.run_eval` (`--epochs 6 --max-pairs 2311`) on cached self-supervised Enron + DocLayNet pairs (~1.5–4.5 min on a 4-core laptop CPU).
-2. Record 60-query metrics across `BM25S`, `SQLite FTS5`, `SVD/LSA 128d (f32/int8)`, `Scratch Bi-Encoder 192d (ONNX FP32/INT8)`, `Asymmetric RRF (1.4:0.6 vs 1.0:1.0)`, `Cascaded Gate`, BM25 hard-negative ablation, ONNX parity, and `SVD -> Bi-Encoder` SQLite migration.
-3. Generate monochrome editorial SVG charts (`docs/charts/*_v1.svg`) and publish benchmark results in `README.md` alongside the pretrained `local-hybrid-file-search` baseline.
+### Stage 3b Completed — `scratch-hybrid-file-search` Summary
+- Ran full 60-query CPU benchmark (`2,311` disjoint self-supervised Enron/DocLayNet pairs, `1,710` passages, `6` CPU epochs, `412 s` train):
+  - **Zero-Neural Tier (`SVD/LSA 128d int8` + Cascaded BM25 Gate):** `1.000` Recall@5, `0.971` MRR@10, `0.978` NDCG@10, `1.12 ms` `p50`, `440 KB` SQLite `.db`, `1.36 s` fit (`0.967` pure dense R@5).
+  - **Scratch Neural Tier (`Bi-Encoder 192d ONNX INT8`, `1.41M` params, `3.72 MB`):** `0.500` pure dense R@5 (`0.400` vague with BM25 hard negatives vs `0.300` without), recovering to `0.950` R@5 (`0.813` MRR, `+7.3` pts over symmetric `1.0:1.0` RRF) under Asymmetric RRF (`1.4:0.6`) and `0.967` R@5 / `0.908` MRR (`1.52 ms` `p50`) with the BM25 Cascade Gate.
+  - **Export & Migration:** ONNX FP32 parity `6.52e-8` max abs diff (`1.000000` cosine, `5.38 MB`); ONNX INT8 `0.99990` mean cosine (`3.72 MB`); live SQLite swap `SVD 128d f32 -> Bi-Encoder 192d int8` shrunk DB `824 KB -> 504 KB` (`-38.8%`) in `422.6 ms`.
 
-### Stage 4b — Build `tiny-doc-router-scratch` (Sort — Zero Pretrained Weights)
+### Stage 4b (NEXT) — Build `tiny-doc-router-scratch` (Sort — Zero Pretrained Weights)
 1. Stream text and `(x, y)` bounding-box columns only from `HAMMALE/rvl_cdip_OCR` (skipping the multi-GB PIL image column) + `DocLayNet-v1.2` + realistic desktop file CSV.
 2. Ship the Word `(1,2)` + Char-wb `(3,5)` TF-IDF + calibrated linear classifier baseline first (`<0.5 ms/doc`, `~75–80%` expected accuracy on 16 RVL-CDIP classes).
 3. Train a regularized `4`-layer `tract`-friendly Encoder (`LayerNorm`, `GELU`, `8x8` quantized `(x, y)` layout buckets) from scratch + temperature scaling for calibrated `needs_review` gating.
