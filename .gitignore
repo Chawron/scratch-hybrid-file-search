@@ -1,0 +1,14 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+*.db
+*.db-shm
+*.db-wal
+eval/results/*.db
+eval/results/dbs/
+artifacts/
