@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="960" height="390" fill="#ffffff"/>
+  <rect x="1" y="1" width="958" height="388" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#111827">Why Keyword-First Blending Helps &amp; Swapping Search Engines Live</text>
+  <text x="28" y="53" font-size="11.5" fill="#6b7280">Giving keywords more weight stops noisy guesses · Switching search engines shrinks the index 39% in under half a second</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="28" y="90" font-size="12.5" font-weight="600" fill="#111827">Ranking Near #1: Equal Blend vs. Keyword-First Blend</text>
+  <rect x="28" y="100" width="10" height="10" fill="#1d4ed8" rx="1"/>
+  <text x="43" y="109" font-size="10.5" fill="#6b7280">Keywords + Tiny Neural Search</text>
+  <rect x="224" y="100" width="10" height="10" fill="#111827" rx="1"/>
+  <text x="239" y="109" font-size="10.5" fill="#6b7280">Keywords + Math Meaning Search</text>
+
+  <g font-size="10.5" fill="#6b7280">
+    <line x1="176" y1="126" x2="176" y2="288" stroke="#d1d5db" stroke-width="1"/>
+    <line x1="254" y1="126" x2="254" y2="288" stroke="#f3f4f6" stroke-width="1"/>
+    <line x1="332" y1="126" x2="332" y2="288" stroke="#f3f4f6" stroke-width="1"/>
+    <line x1="410" y1="126" x2="410" y2="288" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="176" y="304" text-anchor="middle">60%</text>
+    <text x="254" y="304" text-anchor="middle">75%</text>
+    <text x="332" y="304" text-anchor="middle">90%</text>
+    <text x="410" y="304" text-anchor="middle">100%</text>
+  </g>
+
+  <g font-size="11" fill="#111827">
+    <text x="168" y="154" text-anchor="end">Equal 50 / 50 Blend</text>
+    <rect x="176" y="138" width="81.9" height="13" fill="#1d4ed8" rx="1.5"/>
+    <text x="264" y="149" font-size="10.5" fill="#1d4ed8">74.0%</text>
+    <rect x="176" y="154" width="198.3" height="12" fill="#111827" rx="1.5"/>
+    <text x="380" y="164" font-size="10.5" fill="#111827">93.9%</text>
+
+    <text x="168" y="208" text-anchor="end" font-weight="600">Default 70 / 30 Blend</text>
+    <rect x="176" y="192" width="124.6" height="13" fill="#1d4ed8" rx="1.5"/>
+    <text x="306" y="203" font-size="10.5" font-weight="600" fill="#1d4ed8">81.3% (+7.3 pts)</text>
+    <rect x="176" y="208" width="212.1" height="12" fill="#111827" rx="1.5"/>
+    <text x="394" y="218" font-size="10.5" fill="#111827">96.3%</text>
+
+    <text x="168" y="262" text-anchor="end">Strong 80 / 20 Blend</text>
+    <rect x="176" y="246" width="145.7" height="13" fill="#1d4ed8" rx="1.5"/>
+    <text x="328" y="257" font-size="10.5" fill="#1d4ed8">84.9% (+10.9 pts)</text>
+    <rect x="176" y="262" width="221.8" height="12" fill="#111827" rx="1.5"/>
+    <text x="404" y="272" font-size="10.5" fill="#111827">97.9%</text>
+  </g>
+
+  <rect x="28" y="320" width="430" height="50" fill="#fafafa" stroke="#e5e7eb" rx="4"/>
+  <text x="40" y="339" font-size="11" font-weight="600" fill="#111827">Training With Lookalike Decoys (Tiny Neural Search Only):</text>
+  <text x="40" y="357" font-size="10.5" fill="#374151">Vague queries jumped 30% → 40% (+10 pts); overall traded 60% → 50%</text>
+
+  <line x1="484" y1="78" x2="484" y2="372" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="506" y="90" font-size="12.5" font-weight="600" fill="#111827">Tiny Neural Search Training Error (6 Passes on CPU)</text>
+
+  <g font-size="10" fill="#6b7280">
+    <line x1="544" y1="110" x2="544" y2="236" stroke="#d1d5db" stroke-width="1"/>
+    <line x1="544" y1="236" x2="914" y2="236" stroke="#d1d5db" stroke-width="1"/>
+    <line x1="544" y1="110" x2="914" y2="110" stroke="#f3f4f6" stroke-width="1"/>
+    <line x1="544" y1="152" x2="914" y2="152" stroke="#f3f4f6" stroke-width="1"/>
+    <line x1="544" y1="194" x2="914" y2="194" stroke="#f3f4f6" stroke-width="1"/>
+    <text x="536" y="114" text-anchor="end">3.0</text>
+    <text x="536" y="156" text-anchor="end">2.0</text>
+    <text x="536" y="198" text-anchor="end">1.0</text>
+    <text x="536" y="239" text-anchor="end">0.0</text>
+    <text x="556" y="252" text-anchor="middle">Pass 1</text>
+    <text x="626" y="252" text-anchor="middle">Pass 2</text>
+    <text x="696" y="252" text-anchor="middle">Pass 3</text>
+    <text x="766" y="252" text-anchor="middle">Pass 4</text>
+    <text x="836" y="252" text-anchor="middle">Pass 5</text>
+    <text x="906" y="252" text-anchor="middle">Pass 6</text>
+  </g>
+
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="2.4" points="556,115.0 626,178.6 696,212.9 766,226.3 836,230.9 906,232.9"/>
+  <g fill="#1d4ed8">
+    <circle cx="556" cy="115.0" r="3.5"/>
+    <circle cx="626" cy="178.6" r="3.5"/>
+    <circle cx="696" cy="212.9" r="3.5"/>
+    <circle cx="766" cy="226.3" r="3.5"/>
+    <circle cx="836" cy="230.9" r="3.5"/>
+    <circle cx="906" cy="232.9" r="3.5"/>
+  </g>
+  <g font-size="10" fill="#111827">
+    <text x="564" y="112">2.88</text>
+    <text x="633" y="174">1.37</text>
+    <text x="703" y="207">0.55</text>
+    <text x="772" y="220">0.23</text>
+    <text x="842" y="224">0.12</text>
+    <text x="896" y="223" text-anchor="end" font-weight="600" fill="#1d4ed8">0.074</text>
+  </g>
+
+  <rect x="506" y="272" width="426" height="98" fill="#fafafa" stroke="#e5e7eb" rx="4"/>
+  <text x="520" y="293" font-size="11.5" font-weight="600" fill="#111827">Compression &amp; Live Index Upgrade (Zero Re-Scanning)</text>
+  <text x="520" y="313" font-size="10.5" fill="#374151">• Standard neural export: 5.38 MB (exact match to training)</text>
+  <text x="520" y="331" font-size="10.5" fill="#374151">• Compressed neural export: 3.72 MB (-31% smaller, 1.4x faster)</text>
+  <text x="520" y="349" font-size="10.5" fill="#1d4ed8" font-weight="600">• Live swap to compressed vectors: 824 KB → 504 KB (-39%) in 0.42 s</text>
+  <text x="520" y="363" font-size="9.5" fill="#6b7280">  Upgrades all 154 saved file chunks in place inside one single SQLite database file</text>
+</svg>

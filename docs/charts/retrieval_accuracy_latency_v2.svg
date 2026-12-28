@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="960" height="430" fill="#ffffff"/>
+  <rect x="1" y="1" width="958" height="428" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#111827">Offline File Search: Accuracy &amp; Speed Without Downloaded AI Models</text>
+  <text x="28" y="53" font-size="11.5" fill="#6b7280">Tested on 60 real office search queries across 52 emails &amp; PDFs · Runs offline on a 4-core laptop CPU</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="28" y="90" font-size="12.5" font-weight="600" fill="#111827">Found in Top 5 (dark) &amp; Ranked Near #1 (blue)</text>
+  <rect x="330" y="79" width="10" height="10" fill="#111827" rx="1"/>
+  <text x="345" y="88" font-size="10.5" fill="#6b7280">In Top 5</text>
+  <rect x="405" y="79" width="10" height="10" fill="#1d4ed8" rx="1"/>
+  <text x="420" y="88" font-size="10.5" fill="#6b7280">Near #1</text>
+
+  <g font-size="10.5" fill="#6b7280">
+    <line x1="234" y1="104" x2="234" y2="380" stroke="#d1d5db" stroke-width="1"/>
+    <line x1="342" y1="104" x2="342" y2="380" stroke="#f3f4f6" stroke-width="1"/>
+    <line x1="450" y1="104" x2="450" y2="380" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="234" y="396" text-anchor="middle">0%</text>
+    <text x="342" y="396" text-anchor="middle">50%</text>
+    <text x="450" y="396" text-anchor="middle">100%</text>
+  </g>
+
+  <g font-size="11" fill="#111827">
+    <text x="226" y="124" text-anchor="end">Fast Keyword Search (RAM)</text>
+    <rect x="234" y="110" width="216" height="11" fill="#111827" rx="1.5"/>
+    <rect x="234" y="123" width="216" height="9" fill="#1d4ed8" rx="1.5"/>
+    <text x="456" y="123" font-size="10.5" fill="#111827">100% / 100%</text>
+
+    <text x="226" y="162" text-anchor="end">SQLite Keyword Search</text>
+    <rect x="234" y="148" width="216" height="11" fill="#111827" rx="1.5"/>
+    <rect x="234" y="161" width="216" height="9" fill="#1d4ed8" rx="1.5"/>
+    <text x="456" y="161" font-size="10.5" fill="#111827">100% / 100%</text>
+
+    <text x="226" y="200" text-anchor="end">Math Meaning Search Only</text>
+    <rect x="234" y="186" width="208.9" height="11" fill="#111827" rx="1.5"/>
+    <rect x="234" y="199" width="188.8" height="9" fill="#1d4ed8" rx="1.5"/>
+    <text x="456" y="199" font-size="10.5" fill="#111827">96.7% / 87.4%</text>
+
+    <text x="226" y="238" text-anchor="end" font-weight="600">Keywords + Math Smart Search</text>
+    <rect x="234" y="224" width="216" height="11" fill="#111827" rx="1.5"/>
+    <rect x="234" y="237" width="209.7" height="9" fill="#1d4ed8" rx="1.5"/>
+    <text x="456" y="237" font-size="10.5" font-weight="600" fill="#1d4ed8">100% / 97.1%</text>
+
+    <text x="226" y="276" text-anchor="end">Tiny Neural Search Only</text>
+    <rect x="234" y="262" width="108.0" height="11" fill="#111827" rx="1.5"/>
+    <rect x="234" y="275" width="74.3" height="9" fill="#1d4ed8" rx="1.5"/>
+    <text x="456" y="275" font-size="10.5" fill="#6b7280">50.0% / 34.4%</text>
+
+    <text x="226" y="314" text-anchor="end">Keywords + Tiny Neural Search</text>
+    <rect x="234" y="300" width="208.9" height="11" fill="#111827" rx="1.5"/>
+    <rect x="234" y="313" width="196.1" height="9" fill="#1d4ed8" rx="1.5"/>
+    <text x="456" y="313" font-size="10.5" fill="#111827">96.7% / 90.8%</text>
+
+    <line x1="28" y1="334" x2="528" y2="334" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="226" y="358" text-anchor="end" fill="#6b7280">Pre-Built AI Baseline (137 MB)*</text>
+    <rect x="234" y="344" width="216" height="11" fill="#9ca3af" rx="1.5"/>
+    <rect x="234" y="357" width="207.6" height="9" fill="#60a5fa" rx="1.5"/>
+    <text x="456" y="357" font-size="10.5" fill="#6b7280">100% / 96.1%</text>
+  </g>
+
+  <line x1="546" y1="78" x2="546" y2="396" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="568" y="90" font-size="12.5" font-weight="600" fill="#111827">Typical Search Speed (ms) &amp; Storage Size</text>
+  <g font-size="10.5" fill="#6b7280">
+    <line x1="568" y1="104" x2="568" y2="380" stroke="#d1d5db" stroke-width="1"/>
+    <line x1="652" y1="104" x2="652" y2="380" stroke="#f3f4f6" stroke-width="1"/>
+    <line x1="736" y1="104" x2="736" y2="380" stroke="#f3f4f6" stroke-width="1"/>
+    <line x1="820" y1="104" x2="820" y2="380" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="568" y="396" text-anchor="middle">0 ms</text>
+    <text x="652" y="396" text-anchor="middle">2 ms</text>
+    <text x="736" y="396" text-anchor="middle">4 ms</text>
+    <text x="820" y="396" text-anchor="middle">6 ms</text>
+  </g>
+
+  <g font-size="10.5" fill="#111827">
+    <rect x="568" y="113" width="10.5" height="14" fill="#111827" rx="1.5"/>
+    <text x="585" y="124">0.25 ms · 0 MB model</text>
+
+    <rect x="568" y="151" width="32.8" height="14" fill="#111827" rx="1.5"/>
+    <text x="607" y="162">0.78 ms · 0 MB model · 1 SQLite file</text>
+
+    <rect x="568" y="189" width="27.3" height="14" fill="#111827" rx="1.5"/>
+    <text x="602" y="200">0.65 ms · 6.1 MB math file · 440 KB DB</text>
+
+    <rect x="568" y="227" width="47.0" height="14" fill="#1d4ed8" rx="1.5"/>
+    <text x="622" y="238" font-weight="600" fill="#1d4ed8">1.12 ms · 67% instant · 440 KB DB</text>
+
+    <rect x="568" y="265" width="163.4" height="14" fill="#374151" rx="1.5"/>
+    <text x="738" y="276">3.89 ms · 3.7 MB neural model</text>
+
+    <rect x="568" y="303" width="63.8" height="14" fill="#1d4ed8" rx="1.5"/>
+    <text x="639" y="314">1.52 ms · 67% instant · 504 KB DB</text>
+
+    <line x1="560" y1="334" x2="932" y2="334" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 3"/>
+    <rect x="568" y="347" width="78.1" height="14" fill="#9ca3af" rx="1.5"/>
+    <text x="653" y="358" fill="#6b7280">1.86 ms · ~137 MB AI · 564 KB DB</text>
+  </g>
+
+  <text x="28" y="418" font-size="10" fill="#6b7280">*Comparison: sibling repo local-hybrid-file-search using a 137 MB downloaded AI model. All self-built modes above use 0 downloaded weights.</text>
+</svg>
