@@ -48,8 +48,6 @@ I tested every mode on the exact same **52 emails and PDFs (`154` searchable sec
 | **5** | `mini-file-action-lm` *(Private)* | Tiny self-built command model turning plain requests into safe JSON plans | Done |
 | **6** | `mcp-sandboxed-file-janitor` *(Private)* | Sandboxed runner with confirmation, quarantine, and one-command undo | Done |
 
-See [`docs/ROADMAP_AND_HANDOFF.md`](docs/ROADMAP_AND_HANDOFF.md) for the complete multi-repo plan.
-
 ---
 
 ## Run it yourself (Windows PowerShell)
