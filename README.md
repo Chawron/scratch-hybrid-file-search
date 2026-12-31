@@ -41,8 +41,10 @@ I tested every mode on the exact same **52 emails and PDFs (`154` searchable sec
 
 I re-measured this on a desktop `AMD Ryzen 9 9950X` (the published run records no hardware)
 and four things came out worse or more complicated than the tables above suggest. I am
-keeping the tables, because every number in
-them is real and reproducible, but the labels are generous. Here is what they do not mean.
+keeping the tables, because every number in them is real, but the labels are generous.
+`.\.venv\Scripts\python.exe -m eval.limitations` regenerates every figure in this section from
+the same corpus and the same index classes, so you can check me instead of trusting me. Here
+is what the numbers do not mean.
 
 **1. `100%` Top-5 on 52 files does not mean the search understands anything.** The whole
 corpus is `78 KB` of text spread over `154` chunks. At that size, plain keyword matching
@@ -58,7 +60,7 @@ vocabulary, then re-ran the exact `60` queries against the same in-memory keywor
 | Files in the index | Found in Top 5 | Vague queries (Top 5) | Exact keywords (Top 5) |
 | :--- | :---: | :---: | :---: |
 | `52` *(the table above)* | `100%` | `100%` | `100%` |
-| `3,172` | `89.2%` | `72.5%` | `100%` |
+| `3,172` | `90.0%` | `72.5%` | `100%` |
 | `10,452` | `84.2%` | `62.5%` | `100%` |
 
 Only the vague queries collapse. The exact ones never break, because IP addresses, part
@@ -68,15 +70,20 @@ are supposed to close — which this benchmark has never been shown doing. (My d
 harsher than a real file collection, since they deliberately reuse the corpus vocabulary.)
 
 **2. Only the in-RAM keyword tier is genuinely sub-millisecond.** `0.25 ms` holds up well —
-I measured between `0.07 ms` and `0.12 ms` at `154` chunks, and still only `0.16 ms` at
-`20,954`. The SQLite paths do not scale that way:
+the in-memory BM25 path measures `0.10 ms` at `154` chunks and still under `0.5 ms` at
+`30,800`. The SQLite paths do not scale that way:
 
 | | `154` chunks *(published)* | `30,800` chunks *(~`10,400` files)* |
 | :--- | :---: | :---: |
-| SQLite keyword query | `0.78 ms` | `10.7 ms` median, `12.9 ms` p95 |
-| Dense vector scan | `0.65 ms` | `8.9 ms` median |
+| In-memory keyword query | `0.25 ms` | `0.40 ms` |
+| SQLite keyword query | `0.78 ms` | `~11 ms` median, `13.5 ms` p95 |
+| Dense vector scan | `0.65 ms` | `~16 ms` median |
 | One SQLite file | `824 KB` | `53.3 MB` |
-| Indexing the whole store | `0.02 s` | `3.8 s` |
+| Indexing the whole store | `0.02 s` | `~4 s` |
+
+Timings on this box move by about a third between runs, so read the right-hand column as
+"an order of magnitude worse", not as exact figures; the file sizes and all the recall
+numbers above are deterministic.
 
 Every "typical speed" in my headline table is a `154`-chunk measurement. Treat it as a
 per-query overhead figure, not as the latency you get on your actual Documents folder.
@@ -99,8 +106,9 @@ index getting smaller.
 - **A third of the queries are never reported on their own.** The eval set is `20`
   `vague_semantic`, `20` `exact_lexical` and `20` `hybrid_intent`, but
   `run_eval.py:136-137` splits on the first two names only, so `hybrid_intent` survives
-  solely inside the aggregate. My own rerun shows why that matters: at scale `exact` stays
-  at `100%` while `vague` falls to `62.5%`, and the aggregate hides the split.
+  solely inside the aggregate. Measured separately at `10,452` files the three groups land on
+  `100%` exact, `62.5%` vague and `90.0%` hybrid-intent — a `37.5`-point spread that the
+  published table structurally cannot show.
 - **"Zero test overlap" is true for the neural model and false for the math one.**
   `run_eval.py:448` fits SVD on `train_passages + eval_passages`, so the `6.1 MB` projector has
   seen the test documents while building its vocabulary and basis. That is normal transductive
